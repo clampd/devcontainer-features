@@ -1,0 +1,12 @@
+{
+  "debian_with_copilot": {
+    "image": "mcr.microsoft.com/devcontainers/base:debian",
+    "remoteUser": "vscode",
+    "features": { "clampd": { "copilot": true } }
+  },
+  "ubuntu_unattended": {
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "remoteUser": "vscode",
+    "features": { "clampd": { "unattended": true } }
+  }
+}

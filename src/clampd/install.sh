@@ -1,0 +1,56 @@
+#!/bin/sh
+# Installs clampd for the dev container's user. Runs as root at build time.
+# The binary is downloaded to a file and its SHA-256 checked before it runs;
+# a version without a checksum here is refused.
+set -eu
+
+VERSION=${VERSION:-0.3.5}
+COPILOT=${COPILOT:-false}
+UNATTENDED=${UNATTENDED:-false}
+
+case "$VERSION" in
+  0.3.5)
+    SHA_X86_64=6a27da3957e77072eb440632d8d1660a6f442bb23984bdc9f8d18d25656b0616
+    SHA_AARCH64=355a0fae4118f2195df7abf14694a47dd3f325b551279c5eac055656bae5c33e ;;
+  *) echo "clampd feature: no checksum for version $VERSION" >&2; exit 1 ;;
+esac
+
+case "$(uname -m)" in
+  x86_64|amd64) target=x86_64-unknown-linux-musl; sum=$SHA_X86_64 ;;
+  aarch64|arm64) target=aarch64-unknown-linux-musl; sum=$SHA_AARCH64 ;;
+  *) echo "clampd feature: no build for $(uname -m)" >&2; exit 1 ;;
+esac
+
+fetch() {
+  if command -v curl >/dev/null 2>&1; then curl -fsSL --proto '=https' -o "$2" "$1"
+  elif command -v wget >/dev/null 2>&1; then wget -q -O "$2" "$1"
+  else
+    if command -v apt-get >/dev/null 2>&1; then
+      apt-get update -q && apt-get install -y -q --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
+    elif command -v apk >/dev/null 2>&1; then apk add --no-cache ca-certificates curl
+    else echo "clampd feature: needs curl or wget" >&2; exit 1; fi
+    curl -fsSL --proto '=https' -o "$2" "$1"
+  fi
+}
+
+tmp=$(mktemp)
+fetch "https://github.com/clampd/clampd/releases/download/v${VERSION}/clampd-${VERSION}-${target}" "$tmp"
+echo "$sum  $tmp" | sha256sum -c -
+install -m 755 "$tmp" /usr/local/bin/clampd
+rm -f "$tmp"
+
+user=${_REMOTE_USER:-}
+home=${_REMOTE_USER_HOME:-}
+if [ -z "$user" ] || [ "$user" = root ]; then
+  echo "clampd feature: the container user is root; the hook is installed for root. Run agents as an ordinary user (remoteUser)." >&2
+  user=root; home=/root
+fi
+as_user() { if [ "$user" = root ]; then sh -c "$1"; else su "$user" -s /bin/sh -c "$1"; fi; }
+
+as_user "clampd install"
+if [ "$COPILOT" = true ]; then as_user "clampd install --copilot"; fi
+as_user "mkdir -p '$home/.clampd/evidence'"
+if [ "$UNATTENDED" = true ]; then
+  as_user "mkdir -p '$home/.config/clampd' && printf '[profile]\nmode = \"ci\"\n' > '$home/.config/clampd/profile.toml'"
+fi
+echo "clampd $VERSION installed for $user"

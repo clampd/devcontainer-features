@@ -1,0 +1,36 @@
+{
+  "id": "clampd",
+  "version": "1.0.0",
+  "name": "Clampd",
+  "description": "A tool-call firewall for AI coding agents: installs clampd and its hook for Claude Code (and optionally the Copilot CLI) for the container's user.",
+  "documentationURL": "https://github.com/clampd/clampd/blob/main/docs/guide/containers.md",
+  "licenseURL": "https://github.com/clampd/clampd/blob/main/LICENSE",
+  "options": {
+    "version": {
+      "type": "string",
+      "enum": [
+        "0.3.5"
+      ],
+      "default": "0.3.5",
+      "description": "The clampd release. Only versions whose checksums this feature carries can be installed."
+    },
+    "copilot": {
+      "type": "boolean",
+      "default": false,
+      "description": "Also install the hook for the GitHub Copilot CLI."
+    },
+    "unattended": {
+      "type": "boolean",
+      "default": false,
+      "description": "Treat every session as unattended (profile mode = \"ci\"): calls Clampd would hold for you are blocked. For containers that run agents with nobody watching."
+    }
+  },
+  "containerEnv": {
+    "PATH": "/usr/local/bin:${PATH}"
+  },
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils",
+    "ghcr.io/devcontainers/features/node",
+    "ghcr.io/anthropics/devcontainer-features/claude-code"
+  ]
+}
