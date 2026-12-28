@@ -14,7 +14,7 @@ Adds [Clampd](https://github.com/clampd/clampd), a tool-call firewall for AI cod
 
 | Option | Default | What it does |
 |---|---|---|
-| `version` | `0.3.8` | The clampd release. Only versions this feature has checksums for. |
+| `version` | `0.3.9` | The clampd release. Only versions this feature has checksums for. |
 | `copilot` | `false` | Also install the hook for the GitHub Copilot CLI. |
 | `unattended` | `false` | Profile `mode = "ci"`: calls Clampd would hold for you are blocked. For containers that run agents with nobody watching. |
 
