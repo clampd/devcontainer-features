@@ -1,7 +1,7 @@
 #!/bin/sh
 # Run by `devcontainer features test` inside a container built with the feature.
 set -eu
-clampd --version | grep -q "clampd 0.3.13"
+clampd --version | grep -q "clampd 0.3.14"
 clampd status | grep -q "claude-code user scope, .*/.claude/settings.json: intact"
 decide() {
   printf '{"session_id":"55555555-1111-4111-8111-111111111111","transcript_path":"/tmp/t","cwd":"/tmp","hook_event_name":"PreToolUse","permission_mode":"default","tool_name":"Bash","tool_input":{"command":"%s"},"tool_use_id":"t%s"}' "$1" "$(date +%s%N)" \
