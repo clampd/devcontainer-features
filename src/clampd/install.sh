@@ -4,11 +4,14 @@
 # a version without a checksum here is refused.
 set -eu
 
-VERSION=${VERSION:-0.3.19}
+VERSION=${VERSION:-0.3.20}
 COPILOT=${COPILOT:-false}
 UNATTENDED=${UNATTENDED:-false}
 
 case "$VERSION" in
+  0.3.20)
+    SHA_X86_64=57b44897132b0e6223d1abc7d87ceefd932e7fe2d9994bba44a3b03bc38550c3
+    SHA_AARCH64=c3da010fa04e4e722a5cdf7fcb9658cf07d372f7372d0205897da66ccc2b797b ;;
   0.3.19)
     SHA_X86_64=b507deda380514c2308795ad65f2d02b8356bcaedff8e16e874397dfe2f9168b
     SHA_AARCH64=4cf92a3672d7e23e09ca361eb0535713a0840ef8b426dfadb7af5d669670c337 ;;
