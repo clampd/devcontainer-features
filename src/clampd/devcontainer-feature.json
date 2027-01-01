@@ -1,6 +1,6 @@
 {
   "id": "clampd",
-  "version": "1.8.7",
+  "version": "1.8.8",
   "name": "Clampd",
   "description": "A tool-call firewall for AI coding agents: installs clampd and its hook for Claude Code (and optionally the Copilot CLI) for the container's user.",
   "documentationURL": "https://github.com/clampd/clampd/blob/main/docs/guide/containers.md",
@@ -9,6 +9,7 @@
     "version": {
       "type": "string",
       "enum": [
+        "0.3.21",
         "0.3.20",
         "0.3.19",
         "0.3.18",
@@ -26,7 +27,7 @@
         "0.3.6",
         "0.3.5"
       ],
-      "default": "0.3.20",
+      "default": "0.3.21",
       "description": "The clampd release. Only versions whose checksums this feature carries can be installed."
     },
     "copilot": {
